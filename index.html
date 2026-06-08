@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Formación en Empresa · IES El Pla</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-950: #0a1628;
+    --blue-900: #0f2040;
+    --blue-800: #173058;
+    --blue-700: #1e4080;
+    --blue-600: #2455a8;
+    --blue-500: #3b72cc;
+    --blue-400: #6094dc;
+    --blue-100: #dce9f8;
+    --blue-50:  #f0f6fd;
+
+    --amber-600: #b45309;
+    --amber-500: #d97706;
+    --amber-400: #f59e0b;
+    --amber-100: #fef3c7;
+    --amber-50:  #fffbeb;
+
+    --teal-600: #0f766e;
+    --teal-500: #0d9488;
+    --teal-400: #2dd4bf;
+    --teal-100: #ccfbf1;
+    --teal-50:  #f0fdfa;
+
+    --gray-900: #111827;
+    --gray-800: #1f2937;
+    --gray-700: #374151;
+    --gray-600: #4b5563;
+    --gray-500: #6b7280;
+    --gray-400: #9ca3af;
+    --gray-300: #d1d5db;
+    --gray-200: #e5e7eb;
+    --gray-100: #f3f4f6;
+    --gray-50:  #f9fafb;
+
+    --white: #ffffff;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ───── HEADER ───── */
+  header {
+    background: var(--blue-900);
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(36,85,168,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(14,32,64,0.6) 0%, transparent 50%);
+    color: var(--white);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue-500), var(--teal-400), var(--amber-400));
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-icon {
+    width: 48px; height: 48px;
+    background: rgba(255,255,255,0.12);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-icon svg { width: 26px; height: 26px; }
+  .header-title h1 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.65rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .header-title p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    margin-top: 3px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  /* ───── NAV TABS ───── */
+  .nav-wrapper {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-tabs {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    padding: 0 1rem;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-500);
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+    user-select: none;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+  }
+  .nav-tab:hover { color: var(--gray-800); }
+  .nav-tab.active { color: var(--blue-700); border-bottom-color: var(--blue-600); }
+  .nav-tab.active.phase-antes { color: var(--blue-700); border-bottom-color: var(--blue-600); }
+  .nav-tab.active.phase-durante { color: var(--amber-600); border-bottom-color: var(--amber-500); }
+  .nav-tab.active.phase-tras { color: var(--teal-600); border-bottom-color: var(--teal-500); }
+  .tab-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-antes  { background: var(--blue-500); }
+  .dot-durante{ background: var(--amber-400); }
+  .dot-tras   { background: var(--teal-500); }
+  .tab-count {
+    background: var(--gray-100);
+    color: var(--gray-500);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 1px 6px;
+    border-radius: 20px;
+    min-width: 20px;
+    text-align: center;
+  }
+
+  /* ───── MAIN ───── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ───── PHASE PANEL ───── */
+  .phase-panel { display: none; }
+  .phase-panel.active { display: block; }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 2rem;
+    padding: 1.75rem 2rem;
+    border-radius: var(--radius-xl);
+    border: 1px solid transparent;
+  }
+  .phase-header.antes {
+    background: linear-gradient(135deg, var(--blue-50) 0%, var(--blue-100) 100%);
+    border-color: rgba(36,85,168,0.12);
+  }
+  .phase-header.durante {
+    background: linear-gradient(135deg, var(--amber-50) 0%, var(--amber-100) 100%);
+    border-color: rgba(217,119,6,0.15);
+  }
+  .phase-header.tras {
+    background: linear-gradient(135deg, var(--teal-50) 0%, var(--teal-100) 100%);
+    border-color: rgba(13,148,136,0.15);
+  }
+  .phase-icon {
+    width: 56px; height: 56px;
+    border-radius: var(--radius-lg);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .phase-icon.antes  { background: var(--blue-700); }
+  .phase-icon.durante{ background: var(--amber-500); }
+  .phase-icon.tras   { background: var(--teal-600); }
+  .phase-icon svg { width: 28px; height: 28px; }
+  .phase-info { flex: 1; }
+  .phase-info h2 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .phase-info.antes h2  { color: var(--blue-800); }
+  .phase-info.durante h2{ color: var(--amber-600); }
+  .phase-info.tras h2   { color: var(--teal-600); }
+  .phase-info p {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    font-weight: 300;
+  }
+  .phase-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* ───── BUTTONS ───── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: background 0.15s, transform 0.1s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary-antes  { background: var(--blue-700);  color: var(--white); }
+  .btn-primary-antes:hover  { background: var(--blue-800); }
+  .btn-primary-durante{ background: var(--amber-500); color: var(--white); }
+  .btn-primary-durante:hover{ background: var(--amber-600); }
+  .btn-primary-tras   { background: var(--teal-600);  color: var(--white); }
+  .btn-primary-tras:hover   { background: var(--teal-600); filter: brightness(0.9); }
+  .btn-ghost {
+    background: var(--white);
+    color: var(--gray-600);
+    border: 1px solid var(--gray-200);
+  }
+  .btn-ghost:hover { background: var(--gray-50); }
+
+  /* ───── INSTRUCTIONS GRID ───── */
+  .instructions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ───── INSTRUCTION CARD ───── */
+  .instruction-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .instruction-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .card-header {
+    padding: 1rem 1.25rem 0.75rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .card-number {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .card-number.antes   { background: var(--blue-100);  color: var(--blue-800); }
+  .card-number.durante { background: var(--amber-100); color: var(--amber-600); }
+  .card-number.tras    { background: var(--teal-100);  color: var(--teal-600); }
+
+  .card-title-area { flex: 1; }
+  .card-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--gray-900);
+    line-height: 1.4;
+    margin-bottom: 3px;
+  }
+  .card-meta {
+    font-size: 0.72rem;
+    color: var(--gray-400);
+  }
+  .card-actions-row {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    width: 28px; height: 28px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--gray-400);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    transition: background 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .icon-btn:hover { background: var(--gray-100); color: var(--gray-700); }
+  .icon-btn.delete:hover { background: #fef2f2; color: #dc2626; }
+
+  .card-body {
+    padding: 0 1.25rem 0.75rem 2.85rem;
+    font-size: 0.82rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    flex: 1;
+  }
+  .card-footer {
+    padding: 0.6rem 1.25rem 0.75rem 2.85rem;
+    border-top: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 0.68rem;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+  }
+  .tag-antes   { background: var(--blue-50);   color: var(--blue-700); }
+  .tag-durante { background: var(--amber-50);  color: var(--amber-600); }
+  .tag-tras    { background: var(--teal-50);   color: var(--teal-600); }
+  .tag-urgente { background: #fef2f2; color: #dc2626; }
+  .tag-doc     { background: var(--gray-100);  color: var(--gray-600); }
+  .card-complete-btn {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    transition: background 0.15s;
+    color: var(--gray-400);
+  }
+  .card-complete-btn:hover { background: var(--gray-50); color: var(--gray-700); }
+  .card-complete-btn.completed { color: #16a34a; }
+  .instruction-card.completed-card {
+    opacity: 0.65;
+    border-style: dashed;
+  }
+  .instruction-card.completed-card .card-title {
+    text-decoration: line-through;
+    color: var(--gray-400);
+  }
+
+  /* ───── EMPTY STATE ───── */
+  .empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--gray-400);
+  }
+  .empty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+  .empty-state p { font-size: 0.9rem; }
+  .empty-state strong { display: block; font-size: 1rem; color: var(--gray-600); margin-bottom: 0.5rem; }
+
+  /* ───── MODAL ───── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,32,64,0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 520px;
+    overflow: hidden;
+  }
+  .modal-header {
+    padding: 1.5rem 1.75rem 1.25rem;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .modal-header h3 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--gray-900);
+    flex: 1;
+  }
+  .modal-body { padding: 1.5rem 1.75rem; }
+  .form-group { margin-bottom: 1.1rem; }
+  .form-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--gray-700);
+    margin-bottom: 5px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    padding: 0.6rem 0.875rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: var(--gray-800);
+    background: var(--white);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--blue-500);
+    box-shadow: 0 0 0 3px rgba(59,114,204,0.12);
+  }
+  .form-textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .modal-footer {
+    padding: 1rem 1.75rem;
+    border-top: 1px solid var(--gray-100);
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  /* ───── PROGRESS BAR ───── */
+  .progress-bar-wrap {
+    background: var(--gray-100);
+    border-radius: 20px;
+    height: 6px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+  }
+  .fill-antes   { background: linear-gradient(90deg, var(--blue-500), var(--blue-400)); }
+  .fill-durante { background: linear-gradient(90deg, var(--amber-500), var(--amber-400)); }
+  .fill-tras    { background: linear-gradient(90deg, var(--teal-500), var(--teal-400)); }
+
+  /* ───── SUMMARY ROW ───── */
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .summary-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    padding: 1.1rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .summary-card-top {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+  }
+  .summary-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .summary-label { font-size: 0.78rem; color: var(--gray-500); font-weight: 300; }
+  .summary-count { font-size: 1.5rem; font-weight: 500; color: var(--gray-900); line-height: 1; }
+  .summary-sub { font-size: 0.72rem; color: var(--gray-400); margin-top: 4px; }
+
+  /* ───── SEARCH BAR ───── */
+  .search-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .search-input-wrap {
+    position: relative;
+    flex: 1;
+  }
+  .search-icon {
+    position: absolute;
+    left: 10px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-400);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    padding: 0.6rem 0.875rem 0.6rem 2.25rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: var(--gray-800);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-input:focus {
+    border-color: var(--blue-400);
+    box-shadow: 0 0 0 3px rgba(59,114,204,0.1);
+  }
+  .filter-select {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    padding: 0.6rem 0.875rem;
+    font-family: inherit;
+    font-size: 0.8rem;
+    color: var(--gray-700);
+    background: var(--white);
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* ───── DRAG HINT ───── */
+  .drag-hint {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--gray-400);
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ───── PORTADA ───── */
+  .portada-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .portada-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    padding: 1.5rem 1.75rem;
+  }
+  .portada-card-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .portada-field {
+    margin-bottom: 0.9rem;
+  }
+  .portada-field label {
+    display: block;
+    font-size: 0.73rem;
+    color: var(--gray-500);
+    margin-bottom: 3px;
+    font-weight: 400;
+  }
+  .portada-field input, .portada-field select {
+    width: 100%;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: var(--gray-800);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .portada-field input:focus, .portada-field select:focus {
+    border-color: var(--blue-400);
+    box-shadow: 0 0 0 3px rgba(59,114,204,0.1);
+  }
+  .portada-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .portada-save-row {
+    display: flex; justify-content: flex-end; margin-top: 0.5rem;
+  }
+
+  /* Horquilla resumen */
+  .horquilla-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--blue-50), var(--teal-50));
+    border: 1px solid rgba(13,148,136,0.2);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    width: 100%;
+  }
+  .horquilla-icon {
+    width: 40px; height: 40px;
+    background: var(--blue-700);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .horquilla-icon svg { width: 20px; height: 20px; }
+  .horquilla-text { flex: 1; }
+  .horquilla-text strong {
+    display: block;
+    font-size: 1rem;
+    color: var(--blue-800);
+    font-weight: 500;
+  }
+  .horquilla-text span {
+    font-size: 0.78rem;
+    color: var(--gray-500);
+  }
+  .horquilla-dias {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .horquilla-dias .num {
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--blue-700);
+    line-height: 1;
+  }
+  .horquilla-dias .sub {
+    font-size: 0.7rem;
+    color: var(--gray-400);
+  }
+
+  /* ───── CALENDARIO ───── */
+  .cal-wrapper {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .cal-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+  .cal-title-row h3 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--gray-900);
+  }
+  .cal-legend {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    font-size: 0.72rem;
+    color: var(--gray-500);
+  }
+  .cal-legend-item { display: flex; align-items: center; gap: 5px; }
+  .leg-dot {
+    width: 12px; height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .leg-fe    { background: var(--blue-500); }
+  .leg-hoy   { background: var(--amber-400); }
+  .leg-fest  { background: var(--gray-200); }
+
+  .cal-months {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .cal-month { }
+  .cal-month-name {
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gray-600);
+    margin-bottom: 0.6rem;
+    text-align: center;
+  }
+  .cal-dow-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    margin-bottom: 3px;
+  }
+  .cal-dow {
+    font-size: 0.62rem;
+    font-weight: 500;
+    text-align: center;
+    color: var(--gray-400);
+    letter-spacing: 0.04em;
+    padding: 2px 0;
+  }
+  .cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    border-radius: 5px;
+    color: var(--gray-600);
+    cursor: default;
+    transition: background 0.1s;
+    position: relative;
+  }
+  .cal-day.empty { }
+  .cal-day.weekend { color: var(--gray-400); }
+  .cal-day.festivo { background: var(--gray-100); color: var(--gray-300); text-decoration: line-through; }
+  .cal-day.fe-range {
+    background: var(--blue-100);
+    color: var(--blue-800);
+    font-weight: 500;
+  }
+  .cal-day.fe-range.weekend { background: rgba(220,233,248,0.5); color: rgba(23,48,88,0.35); }
+  .cal-day.fe-start {
+    background: var(--blue-700);
+    color: white;
+    font-weight: 500;
+    border-radius: 5px 2px 2px 5px;
+  }
+  .cal-day.fe-end {
+    background: var(--teal-600);
+    color: white;
+    font-weight: 500;
+    border-radius: 2px 5px 5px 2px;
+  }
+  .cal-day.hoy {
+    background: var(--amber-400) !important;
+    color: white !important;
+    font-weight: 500;
+  }
+  .cal-day.hoy::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.8;
+  }
+
+  /* ───── RESPONSIVE ───── */
+  @media (max-width: 640px) {
+    .header-inner { flex-direction: column; }
+    .header-badge { display: none; }
+    .summary-row { grid-template-columns: 1fr; gap: 0.75rem; }
+    .instructions-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .phase-header { flex-wrap: wrap; }
+    .phase-actions { width: 100%; justify-content: flex-start; }
+    .portada-grid { grid-template-columns: 1fr; }
+    .cal-months { grid-template-columns: 1fr; }
+    .portada-field-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div class="header-inner">
+    <div class="header-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="header-title">
+        <h1>Formación en Empresa</h1>
+        <p>IES El Pla · Guía para tutores de ciclos formativos</p>
+      </div>
+    </div>
+    <div class="header-badge">Curso académico 2025–2026</div>
+  </div>
+</header>
+
+<!-- ─── NAV ─── -->
+<div class="nav-wrapper">
+  <div class="nav-tabs">
+    <button class="nav-tab active" id="tab-portada" onclick="switchTab('portada', this)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      Portada
+    </button>
+    <button class="nav-tab phase-antes" id="tab-antes" onclick="switchTab('antes', this)">
+      <span class="tab-dot dot-antes"></span>
+      Antes de la FE
+      <span class="tab-count" id="count-antes">0</span>
+    </button>
+    <button class="nav-tab phase-durante" id="tab-durante" onclick="switchTab('durante', this)">
+      <span class="tab-dot dot-durante"></span>
+      Durante la FE
+      <span class="tab-count" id="count-durante">0</span>
+    </button>
+    <button class="nav-tab phase-tras" id="tab-tras" onclick="switchTab('tras', this)">
+      <span class="tab-dot dot-tras"></span>
+      Tras la FE
+      <span class="tab-count" id="count-tras">0</span>
+    </button>
+  </div>
+</div>
+
+<!-- ─── MAIN ─── -->
+<main>
+
+  <!-- ─── PANEL: PORTADA ─── -->
+  <div class="phase-panel active" id="panel-portada">
+
+    <!-- Datos del curso -->
+    <div class="portada-grid">
+      <div class="portada-card">
+        <div class="portada-card-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Datos del Centro
+        </div>
+        <div class="portada-field">
+          <label>Centro educativo</label>
+          <input type="text" id="cfg-centro" placeholder="IES El Pla">
+        </div>
+        <div class="portada-field-row">
+          <div class="portada-field">
+            <label>Localidad</label>
+            <input type="text" id="cfg-localidad" placeholder="Petrer">
+          </div>
+          <div class="portada-field">
+            <label>Año académico</label>
+            <input type="text" id="cfg-anyo" placeholder="2025–2026">
+          </div>
+        </div>
+        <div class="portada-field">
+          <label>Tutor/a coordinador/a FCT</label>
+          <input type="text" id="cfg-tutor" placeholder="Nombre del tutor responsable">
+        </div>
+      </div>
+
+      <div class="portada-card">
+        <div class="portada-card-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Datos del Ciclo
+        </div>
+        <div class="portada-field">
+          <label>Ciclo formativo</label>
+          <input type="text" id="cfg-ciclo" placeholder="Desarrollo de Aplicaciones Multiplataforma">
+        </div>
+        <div class="portada-field-row">
+          <div class="portada-field">
+            <label>Familia profesional</label>
+            <input type="text" id="cfg-familia" placeholder="Informática y Comunicaciones">
+          </div>
+          <div class="portada-field">
+            <label>Curso</label>
+            <select id="cfg-curso">
+              <option value="1º">1º</option>
+              <option value="2º" selected>2º</option>
+            </select>
+          </div>
+        </div>
+        <div class="portada-field">
+          <label>Grupo</label>
+          <input type="text" id="cfg-grupo" placeholder="DAM-A">
+        </div>
+      </div>
+
+      <div class="portada-card">
+        <div class="portada-card-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Horquilla de la FE
+        </div>
+        <div class="portada-field-row">
+          <div class="portada-field">
+            <label>Fecha de inicio</label>
+            <input type="date" id="cfg-inicio" value="2026-04-13">
+          </div>
+          <div class="portada-field">
+            <label>Fecha de fin</label>
+            <input type="date" id="cfg-fin" value="2026-06-05">
+          </div>
+        </div>
+        <div class="portada-field">
+          <label>Horas semanales</label>
+          <input type="number" id="cfg-horas" placeholder="30" min="1" max="40">
+        </div>
+        <div class="portada-field">
+          <label>Observaciones</label>
+          <input type="text" id="cfg-obs" placeholder="Jornada completa, de lunes a viernes...">
+        </div>
+      </div>
+
+      <div class="portada-card">
+        <div class="portada-card-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Contactos clave
+        </div>
+        <div class="portada-field">
+          <label>Jefatura de estudios</label>
+          <input type="text" id="cfg-jefatura" placeholder="Nombre / email">
+        </div>
+        <div class="portada-field">
+          <label>Secretaría</label>
+          <input type="text" id="cfg-secretaria" placeholder="Nombre / teléfono">
+        </div>
+        <div class="portada-field">
+          <label>Enlace Conselleria / plataforma</label>
+          <input type="url" id="cfg-url" placeholder="https://...">
+        </div>
+        <div class="portada-save-row">
+          <button class="btn btn-primary-antes" onclick="guardarConfig()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Guardar datos
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen horquilla + Calendario -->
+    <div id="horquilla-badge-wrap"></div>
+
+    <div class="cal-wrapper">
+      <div class="cal-title-row">
+        <h3>Calendario de la Formación en Empresa</h3>
+        <div class="cal-legend">
+          <div class="cal-legend-item"><span class="leg-dot leg-fe"></span> Periodo FE</div>
+          <div class="cal-legend-item"><span class="leg-dot" style="background:var(--blue-700);border-radius:5px 2px 2px 5px"></span> Inicio</div>
+          <div class="cal-legend-item"><span class="leg-dot" style="background:var(--teal-600);border-radius:2px 5px 5px 2px"></span> Fin</div>
+          <div class="cal-legend-item"><span class="leg-dot leg-hoy"></span> Hoy</div>
+          <div class="cal-legend-item"><span class="leg-dot leg-fest"></span> Festivo/fin de semana</div>
+        </div>
+      </div>
+      <div class="cal-months" id="cal-months"></div>
+    </div>
+
+  </div>
+
+  <!-- RESUMEN GLOBAL (siempre visible excepto en portada) -->
+  <div class="summary-row">
+    <div class="summary-card">
+      <div class="summary-card-top">
+        <div class="summary-dot" style="background:var(--blue-500)"></div>
+        <span class="summary-label">Antes de la FE</span>
+      </div>
+      <div class="summary-count" id="stat-antes">0</div>
+      <div class="summary-sub" id="stat-antes-done">0 completadas</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill fill-antes" id="prog-antes" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-top">
+        <div class="summary-dot" style="background:var(--amber-400)"></div>
+        <span class="summary-label">Durante la FE</span>
+      </div>
+      <div class="summary-count" id="stat-durante">0</div>
+      <div class="summary-sub" id="stat-durante-done">0 completadas</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill fill-durante" id="prog-durante" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-top">
+        <div class="summary-dot" style="background:var(--teal-500)"></div>
+        <span class="summary-label">Tras la FE</span>
+      </div>
+      <div class="summary-count" id="stat-tras">0</div>
+      <div class="summary-sub" id="stat-tras-done">0 completadas</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill fill-tras" id="prog-tras" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PANEL: ANTES ─── -->
+  <div class="phase-panel" id="panel-antes">
+    <div class="phase-header antes">
+      <div class="phase-icon antes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="phase-info antes">
+        <h2>Antes de la Formación en Empresa</h2>
+        <p>Todo lo que debes preparar y gestionar antes de que el alumno inicie su FCT / FP Dual</p>
+      </div>
+      <div class="phase-actions">
+        <button class="btn btn-ghost" onclick="exportarFase('antes')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar
+        </button>
+        <button class="btn btn-primary-antes" onclick="abrirModal('antes')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nueva instrucción
+        </button>
+      </div>
+    </div>
+    <div class="search-bar-wrap">
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-input" placeholder="Buscar instrucciones..." oninput="filtrar('antes', this.value)">
+      </div>
+      <select class="filter-select" onchange="filtrarTag('antes', this.value)">
+        <option value="">Todas las etiquetas</option>
+        <option value="documento">Documentación</option>
+        <option value="urgente">Urgente</option>
+      </select>
+    </div>
+    <div class="drag-hint">Haz clic en ✓ para marcar una instrucción como completada</div>
+    <div class="instructions-grid" id="grid-antes"></div>
+  </div>
+
+  <!-- ─── PANEL: DURANTE ─── -->
+  <div class="phase-panel" id="panel-durante">
+    <div class="phase-header durante">
+      <div class="phase-icon durante">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+      </div>
+      <div class="phase-info durante">
+        <h2>Durante la Formación en Empresa</h2>
+        <p>Seguimiento, visitas y gestión del periodo de prácticas en la empresa</p>
+      </div>
+      <div class="phase-actions">
+        <button class="btn btn-ghost" onclick="exportarFase('durante')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar
+        </button>
+        <button class="btn btn-primary-durante" onclick="abrirModal('durante')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nueva instrucción
+        </button>
+      </div>
+    </div>
+    <div class="search-bar-wrap">
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-input" placeholder="Buscar instrucciones..." oninput="filtrar('durante', this.value)">
+      </div>
+      <select class="filter-select" onchange="filtrarTag('durante', this.value)">
+        <option value="">Todas las etiquetas</option>
+        <option value="documento">Documentación</option>
+        <option value="urgente">Urgente</option>
+      </select>
+    </div>
+    <div class="drag-hint">Haz clic en ✓ para marcar una instrucción como completada</div>
+    <div class="instructions-grid" id="grid-durante"></div>
+  </div>
+
+  <!-- ─── PANEL: TRAS ─── -->
+  <div class="phase-panel" id="panel-tras">
+    <div class="phase-header tras">
+      <div class="phase-icon tras">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+      </div>
+      <div class="phase-info tras">
+        <h2>Tras la Formación en Empresa</h2>
+        <p>Evaluación, cierre de documentación y memoria final del periodo de prácticas</p>
+      </div>
+      <div class="phase-actions">
+        <button class="btn btn-ghost" onclick="exportarFase('tras')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar
+        </button>
+        <button class="btn btn-primary-tras" onclick="abrirModal('tras')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nueva instrucción
+        </button>
+      </div>
+    </div>
+    <div class="search-bar-wrap">
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-input" placeholder="Buscar instrucciones..." oninput="filtrar('tras', this.value)">
+      </div>
+      <select class="filter-select" onchange="filtrarTag('tras', this.value)">
+        <option value="">Todas las etiquetas</option>
+        <option value="documento">Documentación</option>
+        <option value="urgente">Urgente</option>
+      </select>
+    </div>
+    <div class="drag-hint">Haz clic en ✓ para marcar una instrucción como completada</div>
+    <div class="instructions-grid" id="grid-tras"></div>
+  </div>
+
+</main>
+
+<!-- ─── MODAL NUEVA INSTRUCCIÓN ─── -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div id="modal-dot" style="width:10px;height:10px;border-radius:50%;flex-shrink:0"></div>
+      <h3 id="modal-title">Nueva instrucción</h3>
+      <button class="icon-btn" onclick="cerrarModal()" style="margin-left:auto">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="modal-fase">
+      <input type="hidden" id="modal-edit-id">
+      <div class="form-group">
+        <label class="form-label">Título de la instrucción *</label>
+        <input type="text" class="form-input" id="inp-titulo" placeholder="Ej: Verificar seguro escolar del alumno">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Descripción / detalle</label>
+        <textarea class="form-textarea" id="inp-desc" placeholder="Explica qué hay que hacer, con quién coordinarse o dónde encontrar el documento..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Responsable</label>
+          <input type="text" class="form-input" id="inp-responsable" placeholder="Tutor, Secretaría, Jefatura...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Etiquetas</label>
+          <select class="form-select" id="inp-tags">
+            <option value="">— sin etiqueta —</option>
+            <option value="documento">Documentación</option>
+            <option value="urgente">Urgente</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="cerrarModal()">Cancelar</button>
+      <button class="btn" id="modal-save-btn" onclick="guardarInstruccion()">Guardar instrucción</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── ESTADO ───────────────────────────────────────────────────────────────────
+const FASES = ['antes','durante','tras'];
+const KEY = 'fe_instrucciones_v2';
+
+const COLORES = {
+  antes:   { dot: '#3b72cc', btn: 'btn-primary-antes' },
+  durante: { dot: '#f59e0b', btn: 'btn-primary-durante' },
+  tras:    { dot: '#0d9488', btn: 'btn-primary-tras' }
+};
+
+let datos = cargarDatos();
+let filtroActivo = { antes:'', durante:'', tras:'' };
+let tagActivo    = { antes:'', durante:'', tras:'' };
+
+// ─── DATOS INICIALES ──────────────────────────────────────────────────────────
+function datosIniciales() {
+  return {
+    antes: [
+      {
+        id: uid(), titulo: 'Verificar que el alumno tiene seguro escolar vigente',
+        desc: 'Comprobar en secretaría que el alumno está dado de alta en el seguro escolar antes del inicio de la FCT. Sin este requisito no puede incorporarse a la empresa.',
+        responsable: 'Tutor FCT', tags: 'urgente', completada: false,
+        fecha: hoy()
+      },
+      {
+        id: uid(), titulo: 'Buscar y validar la empresa de prácticas',
+        desc: 'La empresa debe estar registrada en la plataforma de la Conselleria. Comprobar que el perfil de actividad coincide con los módulos del ciclo.',
+        responsable: 'Tutor FCT', tags: '', completada: false,
+        fecha: hoy()
+      },
+      {
+        id: uid(), titulo: 'Elaborar el programa formativo individualizado',
+        desc: 'Diseñar junto con el tutor de empresa el programa de actividades adaptado al alumno y a las capacidades que ofrece la empresa. Debe quedar firmado por ambas partes.',
+        responsable: 'Tutor FCT + Tutor empresa', tags: 'documento', completada: false,
+        fecha: hoy()
+      },
+      {
+        id: uid(), titulo: 'Cumplimentar y firmar el convenio de colaboración',
+        desc: 'Si la empresa no tiene convenio vigente con el centro, hay que tramitarlo con suficiente antelación (mínimo 2 semanas antes del inicio). Pasar por secretaría.',
+        responsable: 'Secretaría / Dirección', tags: 'documento', completada: false,
+        fecha: hoy()
+      },
+      {
+        id: uid(), titulo: 'Informar al alumno de sus derechos y obligaciones',
+        desc: 'Entregar y explicar la normativa interna: horario, ausencias, actitud, confidencialidad, y cómo contactar con el tutor del centro ante cualquier incidencia.',
+        responsable: 'Tutor FCT', tags: '', completada: false,
+        fecha: hoy()
+      }
+    ],
+    durante: [
+      {
+        id: uid(), titulo: 'Realizar visita inicial a la empresa',
+        desc: 'En los primeros días, visitar la empresa para comprobar que el alumno se ha integrado correctamente, revisar las condiciones del puesto y presentarse al tutor de empresa.',
+        responsable: 'Tutor FCT', tags: '', completada: false,
+        fecha: hoy()
+      },
+      {
+        id: uid(), titulo: 'Hacer seguimiento periódico del cuaderno de prácticas',
+        desc: 'El alumno debe rellenar el cuaderno semanal. Revisarlo cada dos semanas y pedir el visto bueno del tutor de empresa. Detectar desviaciones respecto al programa.',
+        responsable: 'Tutor FCT', tags: 'documento', completada: false,
+        fecha: hoy()
+      },
+      {
+        id: uid(), titulo: 'Contacto telefónico/telemático mensual con el tutor de empresa',
+        desc: 'Mantener contacto regular para conocer la evolución del alumno. Anotar en el registro de seguimiento las incidencias o valoraciones recogidas.',
+        responsable: 'Tutor FCT', tags: '', completada: false,
+        fecha: hoy()
+      },
+      {
+        id: uid(), titulo: 'Gestionar ausencias e incidencias del alumno',
+        desc: 'Cualquier falta debe ser comunicada por el alumno a ambos tutores. Verificar justificaciones y actualizar el registro de asistencia. Ausencias injustificadas pueden implicar pérdida de evaluación.',
+        responsable: 'Tutor FCT + Alumno', tags: 'urgente', completada: false,
+        fecha: hoy()
+      }
+    ],
+    tras: [
+      {
+        id: uid(), titulo: 'Recoger y revisar el cuaderno de prácticas completo',
+        desc: 'Al finalizar el período, el alumno entrega el cuaderno completo con todas las semanas registradas y la firma del tutor de empresa. Verificar que no hay semanas sin cumplimentar.',
+        responsable: 'Tutor FCT', tags: 'documento', completada: false,
+        fecha: hoy()
+      },
+      {
+        id: uid(), titulo: 'Solicitar la ficha de evaluación al tutor de empresa',
+        desc: 'El tutor de empresa debe cumplimentar la ficha de evaluación oficial antes de la sesión de evaluación. Hacerle llegar el documento o el enlace con suficiente antelación.',
+        responsable: 'Tutor empresa', tags: 'documento', completada: false,
+        fecha: hoy()
+      },
+      {
+        id: uid(), titulo: 'Calcular y registrar la nota final del módulo FCT',
+        desc: 'La nota final se pondera entre la evaluación del tutor de empresa y la valoración del tutor del centro. Introducirla en la plataforma de gestión académica antes del cierre de actas.',
+        responsable: 'Tutor FCT', tags: 'urgente', completada: false,
+        fecha: hoy()
+      },
+      {
+        id: uid(), titulo: 'Archivar la documentación del alumno',
+        desc: 'Guardar en el expediente: convenio, programa formativo, registro de visitas, cuaderno de prácticas y ficha de evaluación. Tanto en soporte físico como digital según la normativa del centro.',
+        responsable: 'Tutor FCT / Secretaría', tags: 'documento', completada: false,
+        fecha: hoy()
+      }
+    ]
+  };
+}
+
+function cargarDatos() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return datosIniciales();
+}
+
+function guardarDatos() {
+  localStorage.setItem(KEY, JSON.stringify(datos));
+  actualizarContadores();
+}
+
+// ─── UTILIDADES ───────────────────────────────────────────────────────────────
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function hoy()  { return new Date().toLocaleDateString('es-ES', {day:'2-digit',month:'short',year:'numeric'}); }
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function renderFase(fase) {
+  const grid = document.getElementById('grid-' + fase);
+  const lista = datos[fase] || [];
+  const busqueda = filtroActivo[fase].toLowerCase();
+  const tag = tagActivo[fase];
+
+  const filtrada = lista.filter(item => {
+    const enTitulo = item.titulo.toLowerCase().includes(busqueda);
+    const enDesc   = (item.desc || '').toLowerCase().includes(busqueda);
+    const pasaTag  = !tag || item.tags === tag;
+    return (enTitulo || enDesc) && pasaTag;
+  });
+
+  if (filtrada.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        <div class="empty-icon">📋</div>
+        <strong>${lista.length === 0 ? 'Sin instrucciones todavía' : 'Sin resultados'}</strong>
+        <p>${lista.length === 0 
+          ? 'Añade la primera instrucción para esta fase.' 
+          : 'Prueba con otra búsqueda o cambia el filtro de etiquetas.'}</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtrada.map((item, i) => {
+    const tagHtml = item.tags === 'urgente'
+      ? `<span class="tag tag-urgente">Urgente</span>`
+      : item.tags === 'documento'
+      ? `<span class="tag tag-doc">Documentación</span>`
+      : '';
+
+    const respHtml = item.responsable
+      ? `<span class="tag" style="background:var(--gray-100);color:var(--gray-600)">👤 ${item.responsable}</span>` : '';
+
+    return `
+    <div class="instruction-card ${item.completada ? 'completed-card' : ''}" id="card-${item.id}">
+      <div class="card-header">
+        <span class="card-number ${fase}">${lista.indexOf(item)+1}</span>
+        <div class="card-title-area">
+          <div class="card-title">${item.titulo}</div>
+          <div class="card-meta">${item.fecha || ''}</div>
+        </div>
+        <div class="card-actions-row">
+          <button class="icon-btn" title="Editar" onclick="editarInstruccion('${fase}','${item.id}')">✏️</button>
+          <button class="icon-btn delete" title="Eliminar" onclick="eliminarInstruccion('${fase}','${item.id}')">🗑</button>
+        </div>
+      </div>
+      ${item.desc ? `<div class="card-body">${item.desc}</div>` : ''}
+      <div class="card-footer">
+        ${tagHtml}${respHtml}
+        <button class="card-complete-btn ${item.completada ? 'completed' : ''}" onclick="toggleCompleta('${fase}','${item.id}')">
+          ${item.completada 
+            ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Completada`
+            : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Marcar`
+          }
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderTodo() {
+  FASES.forEach(f => renderFase(f));
+  actualizarContadores();
+}
+
+// ─── CONTADORES ───────────────────────────────────────────────────────────────
+function actualizarContadores() {
+  FASES.forEach(f => {
+    const lista = datos[f] || [];
+    const total = lista.length;
+    const done  = lista.filter(i => i.completada).length;
+    const pct   = total > 0 ? Math.round((done/total)*100) : 0;
+
+    document.getElementById('count-' + f).textContent = total;
+    document.getElementById('stat-'  + f).textContent = total;
+    document.getElementById('stat-'  + f + '-done').textContent = done + ' completadas';
+    document.getElementById('prog-'  + f).style.width = pct + '%';
+  });
+}
+
+// ─── TABS ─────────────────────────────────────────────────────────────────────
+function switchTab(fase, btn) {
+  document.querySelectorAll('.phase-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + fase).classList.add('active');
+  btn.classList.add('active');
+  // ocultar resumen global en portada
+  const sr = document.querySelector('.summary-row');
+  if (sr) sr.style.display = fase === 'portada' ? 'none' : '';
+}
+
+// ─── MODAL ────────────────────────────────────────────────────────────────────
+function abrirModal(fase, itemId) {
+  const labels = {
+    antes:   'Nueva instrucción — Antes de la FE',
+    durante: 'Nueva instrucción — Durante la FE',
+    tras:    'Nueva instrucción — Tras la FE'
+  };
+  document.getElementById('modal-title').textContent = itemId ? 'Editar instrucción' : labels[fase];
+  document.getElementById('modal-dot').style.background = COLORES[fase].dot;
+  document.getElementById('modal-fase').value = fase;
+  document.getElementById('modal-edit-id').value = itemId || '';
+
+  const saveBtn = document.getElementById('modal-save-btn');
+  saveBtn.className = 'btn ' + COLORES[fase].btn;
+  saveBtn.textContent = itemId ? 'Guardar cambios' : 'Añadir instrucción';
+
+  if (itemId) {
+    const item = datos[fase].find(i => i.id === itemId);
+    if (item) {
+      document.getElementById('inp-titulo').value = item.titulo;
+      document.getElementById('inp-desc').value = item.desc || '';
+      document.getElementById('inp-responsable').value = item.responsable || '';
+      document.getElementById('inp-tags').value = item.tags || '';
+    }
+  } else {
+    document.getElementById('inp-titulo').value = '';
+    document.getElementById('inp-desc').value = '';
+    document.getElementById('inp-responsable').value = '';
+    document.getElementById('inp-tags').value = '';
+  }
+
+  document.getElementById('modal-overlay').classList.add('open');
+  setTimeout(() => document.getElementById('inp-titulo').focus(), 100);
+}
+
+function cerrarModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+function guardarInstruccion() {
+  const titulo = document.getElementById('inp-titulo').value.trim();
+  if (!titulo) {
+    document.getElementById('inp-titulo').focus();
+    document.getElementById('inp-titulo').style.borderColor = '#dc2626';
+    return;
+  }
+  document.getElementById('inp-titulo').style.borderColor = '';
+
+  const fase    = document.getElementById('modal-fase').value;
+  const editId  = document.getElementById('modal-edit-id').value;
+  const desc    = document.getElementById('inp-desc').value.trim();
+  const resp    = document.getElementById('inp-responsable').value.trim();
+  const tags    = document.getElementById('inp-tags').value;
+
+  if (editId) {
+    const idx = datos[fase].findIndex(i => i.id === editId);
+    if (idx !== -1) {
+      datos[fase][idx] = { ...datos[fase][idx], titulo, desc, responsable: resp, tags };
+    }
+  } else {
+    datos[fase].push({ id: uid(), titulo, desc, responsable: resp, tags, completada: false, fecha: hoy() });
+  }
+
+  guardarDatos();
+  renderFase(fase);
+  cerrarModal();
+}
+
+// ─── ACCIONES ─────────────────────────────────────────────────────────────────
+function editarInstruccion(fase, id) { abrirModal(fase, id); }
+
+function eliminarInstruccion(fase, id) {
+  if (!confirm('¿Eliminar esta instrucción? Esta acción no se puede deshacer.')) return;
+  datos[fase] = datos[fase].filter(i => i.id !== id);
+  guardarDatos();
+  renderFase(fase);
+}
+
+function toggleCompleta(fase, id) {
+  const item = datos[fase].find(i => i.id === id);
+  if (item) item.completada = !item.completada;
+  guardarDatos();
+  renderFase(fase);
+}
+
+// ─── FILTROS ──────────────────────────────────────────────────────────────────
+function filtrar(fase, val) {
+  filtroActivo[fase] = val;
+  renderFase(fase);
+}
+
+function filtrarTag(fase, val) {
+  tagActivo[fase] = val;
+  renderFase(fase);
+}
+
+// ─── EXPORTAR ─────────────────────────────────────────────────────────────────
+function exportarFase(fase) {
+  const nombres = { antes: 'Antes de la FE', durante: 'Durante la FE', tras: 'Tras la FE' };
+  const lista = datos[fase] || [];
+  let texto = `GUÍA FORMACIÓN EN EMPRESA — ${nombres[fase].toUpperCase()}\n`;
+  texto += `Exportado: ${new Date().toLocaleDateString('es-ES')}\n`;
+  texto += '═'.repeat(60) + '\n\n';
+
+  lista.forEach((item, i) => {
+    texto += `${i+1}. ${item.titulo}\n`;
+    if (item.desc)        texto += `   ${item.desc}\n`;
+    if (item.responsable) texto += `   Responsable: ${item.responsable}\n`;
+    if (item.tags)        texto += `   Etiqueta: ${item.tags}\n`;
+    texto += `   Estado: ${item.completada ? '✓ Completada' : '○ Pendiente'}\n\n`;
+  });
+
+  const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `FE_${fase}_instrucciones.txt`;
+  a.click();
+}
+
+// ─── TECLADO ──────────────────────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') cerrarModal();
+  if ((e.key === 'Enter') && document.getElementById('modal-overlay').classList.contains('open')) {
+    if (e.target.tagName !== 'TEXTAREA') { e.preventDefault(); guardarInstruccion(); }
+  }
+});
+document.getElementById('modal-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal-overlay')) cerrarModal();
+});
+
+// ─── CONFIG / PORTADA ────────────────────────────────────────────────────────
+const CFG_KEY = 'fe_config_v1';
+const CFG_CAMPOS = ['centro','localidad','anyo','tutor','ciclo','familia','curso','grupo',
+                    'inicio','fin','horas','obs','jefatura','secretaria','url'];
+
+const FESTIVOS_2026 = [
+  '2026-04-02','2026-04-03', // Semana Santa (Jueves/Viernes Santo)
+  '2026-05-01',              // Día del Trabajo
+  '2026-05-22',              // Día de la Comunitat Valenciana (aprox.)
+];
+
+function cargarConfig() {
+  try {
+    const raw = localStorage.getItem(CFG_KEY);
+    if (raw) {
+      const cfg = JSON.parse(raw);
+      CFG_CAMPOS.forEach(k => {
+        const el = document.getElementById('cfg-' + k);
+        if (el && cfg[k] !== undefined) el.value = cfg[k];
+      });
+    } else {
+      // valores por defecto
+      document.getElementById('cfg-centro').value  = 'IES El Pla';
+      document.getElementById('cfg-anyo').value    = '2025–2026';
+      document.getElementById('cfg-ciclo').value   = 'Desarrollo de Aplicaciones Multiplataforma';
+      document.getElementById('cfg-familia').value = 'Informática y Comunicaciones';
+      document.getElementById('cfg-grupo').value   = 'DAM-A';
+      document.getElementById('cfg-horas').value   = '30';
+    }
+  } catch(e) {}
+  renderCalendario();
+  renderHorquilla();
+}
+
+function guardarConfig() {
+  const cfg = {};
+  CFG_CAMPOS.forEach(k => {
+    const el = document.getElementById('cfg-' + k);
+    if (el) cfg[k] = el.value;
+  });
+  localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  renderCalendario();
+  renderHorquilla();
+  // feedback visual
+  const btn = document.querySelector('.portada-save-row .btn');
+  const orig = btn.textContent;
+  btn.textContent = '✓ Guardado';
+  btn.style.background = '#16a34a';
+  setTimeout(() => { btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Guardar datos`; btn.style.background = ''; }, 2000);
+}
+
+// ─── CALENDARIO ───────────────────────────────────────────────────────────────
+function renderHorquilla() {
+  const inicio = document.getElementById('cfg-inicio').value;
+  const fin    = document.getElementById('cfg-fin').value;
+  const wrap   = document.getElementById('horquilla-badge-wrap');
+  if (!inicio || !fin) { wrap.innerHTML = ''; return; }
+
+  const dI = new Date(inicio + 'T00:00:00');
+  const dF = new Date(fin    + 'T00:00:00');
+  const festSet = new Set(FESTIVOS_2026);
+
+  // Días naturales
+  const diasNaturales = Math.max(0, Math.round((dF - dI) / 86400000) + 1);
+
+  // Días laborables (lunes-viernes, sin festivos)
+  let diasLaborables = 0;
+  const cur = new Date(dI);
+  while (cur <= dF) {
+    const dow  = cur.getDay(); // 0=Dom, 6=Sab
+    const isoC = cur.getFullYear() + '-' + String(cur.getMonth()+1).padStart(2,'0') + '-' + String(cur.getDate()).padStart(2,'0');
+    if (dow !== 0 && dow !== 6 && !festSet.has(isoC)) diasLaborables++;
+    cur.setDate(cur.getDate() + 1);
+  }
+
+  const fmtOpts = { day: 'numeric', month: 'long', year: 'numeric' };
+  const fI = dI.toLocaleDateString('es-ES', fmtOpts);
+  const fF = dF.toLocaleDateString('es-ES', fmtOpts);
+
+  wrap.innerHTML = `
+    <div class="horquilla-badge">
+      <div class="horquilla-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+      </div>
+      <div class="horquilla-text">
+        <strong>Periodo de Formación en Empresa</strong>
+        <span>${fI} &rarr; ${fF}</span>
+      </div>
+      <div style="display:flex;gap:1.25rem;flex-shrink:0;align-items:center;">
+        <div class="horquilla-dias">
+          <div class="num">${diasNaturales}</div>
+          <div class="sub">días naturales</div>
+        </div>
+        <div style="width:1px;height:36px;background:rgba(0,0,0,0.08);"></div>
+        <div class="horquilla-dias">
+          <div class="num" style="color:var(--teal-600)">${diasLaborables}</div>
+          <div class="sub">días laborables</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderCalendario() {
+  const inicioVal = document.getElementById('cfg-inicio').value || '2026-04-13';
+  const finVal    = document.getElementById('cfg-fin').value    || '2026-06-05';
+
+  const dInicio = new Date(inicioVal + 'T00:00:00');
+  const dFin    = new Date(finVal    + 'T00:00:00');
+  const hoy     = new Date(); hoy.setHours(0,0,0,0);
+
+  // Determinar meses a mostrar (mes inicio hasta mes fin, mínimo 1 mes de contexto)
+  let meses = [];
+  // Siempre incluir el mes anterior al inicio como contexto
+  const mStart = new Date(dInicio.getFullYear(), dInicio.getMonth() - 1, 1);
+  const mEnd   = new Date(dFin.getFullYear(),   dFin.getMonth() + 1,   1);
+
+  let cur = new Date(mStart);
+  while (cur <= mEnd) {
+    meses.push(new Date(cur));
+    cur.setMonth(cur.getMonth() + 1);
+  }
+  // Limitar a máximo 6 meses para que no quede enorme
+  if (meses.length > 6) meses = meses.slice(0, 6);
+
+  const MESES_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const DIAS_ES  = ['Lu','Ma','Mi','Ju','Vi','Sá','Do'];
+
+  const festSet = new Set(FESTIVOS_2026);
+
+  function iso(d) {
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+
+  // Ajustar grid según cantidad de meses
+  const cols = meses.length <= 3 ? meses.length : Math.min(3, meses.length);
+  const calEl = document.getElementById('cal-months');
+  calEl.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+  calEl.innerHTML = meses.map(m => {
+    const year  = m.getFullYear();
+    const month = m.getMonth();
+    const nombre = MESES_ES[month] + ' ' + year;
+
+    const primerDia = new Date(year, month, 1);
+    const ultDia    = new Date(year, month + 1, 0);
+
+    // Lunes = 0 en nuestro grid (ISO week)
+    let dowPrimero = primerDia.getDay(); // 0=Dom
+    dowPrimero = (dowPrimero + 6) % 7;  // Convertir a Lu=0
+
+    let html = `<div class="cal-month">
+      <div class="cal-month-name">${nombre}</div>
+      <div class="cal-dow-row">${DIAS_ES.map(d => `<div class="cal-dow">${d}</div>`).join('')}</div>
+      <div class="cal-days">`;
+
+    // Celdas vacías iniciales
+    for (let e = 0; e < dowPrimero; e++) html += `<div class="cal-day empty"></div>`;
+
+    // Días del mes
+    for (let d = 1; d <= ultDia.getDate(); d++) {
+      const fecha = new Date(year, month, d);
+      const isoF  = iso(fecha);
+      const dow   = fecha.getDay(); // 0=Dom 6=Sab
+      const esWE  = dow === 0 || dow === 6;
+      const esFest = festSet.has(isoF);
+      const esHoy  = isoF === iso(hoy);
+      const esStart = isoF === inicioVal;
+      const esFin   = isoF === finVal;
+      const enRango = fecha >= dInicio && fecha <= dFin;
+
+      let cls = 'cal-day';
+      if (esWE)    cls += ' weekend';
+      if (esFest)  cls += ' festivo';
+      if (enRango) cls += ' fe-range';
+      if (esStart) cls += ' fe-start';
+      if (esFin)   cls += ' fe-end';
+      if (esHoy)   cls += ' hoy';
+
+      const title = esStart ? 'Inicio FE' : esFin ? 'Fin FE' : esHoy ? 'Hoy' : esFest ? 'Festivo' : '';
+      html += `<div class="${cls}" title="${title}">${d}</div>`;
+    }
+
+    html += `</div></div>`;
+    return html;
+  }).join('');
+}
+
+// Actualizar calendario en tiempo real al cambiar fechas
+document.addEventListener('DOMContentLoaded', () => {
+  ['cfg-inicio','cfg-fin'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', () => { renderCalendario(); renderHorquilla(); });
+  });
+});
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderTodo();
+cargarConfig();
+// Portada es la tab inicial, ocultar summary-row
+document.querySelector('.summary-row').style.display = 'none';
+</script>
+</body>
+</html>
